@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Choose Your Board — Class 12 | Alpha Minds Academy</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'sans-serif'], heading: ['Plus Jakarta Sans', 'sans-serif'] },
+                    colors: {
+                        navy: { 800: '#162A4C', 900: '#0F1E36', 950: '#091221' },
+                        gold: { 400: '#FBBF24', 500: '#F59E0B', 600: '#D97706' }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col selection:bg-gold-500 selection:text-white">
+
+    <div class="bg-navy-950 text-white text-xs sm:text-sm py-2.5 px-4 text-center font-medium">
+        <span>2027 Batch Admissions Starting January 1st, 2027 — Select Your Class 12 Board Below</span>
+    </div>
+
+    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <a href="index.html" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 rounded-xl bg-navy-900 flex items-center justify-center text-gold-400 shadow-md group-hover:scale-105 transition-transform">
+                        <i class="fa-solid fa-graduation-cap text-xl"></i>
+                    </div>
+                    <div class="flex flex-col">
+                        <span class="font-heading font-extrabold text-xl text-navy-900 leading-tight">Alpha Minds <span class="text-gold-600">Academy</span></span>
+                        <span class="text-[11px] font-medium text-slate-500 uppercase tracking-wide">Where Learning Is a Journey</span>
+                    </div>
+                </a>
+                <div class="flex items-center gap-3">
+                    <a href="index.html" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:text-navy-900 hover:bg-slate-100 transition-colors">
+                        <i class="fa-solid fa-arrow-left text-xs"></i>
+                        <span class="hidden sm:inline">Back to Home</span>
+                    </a>
+                    <a href="tel:9994123751" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-bold text-navy-900 bg-slate-100 hover:bg-slate-200 transition-colors">
+                        <i class="fa-solid fa-phone text-gold-600"></i>
+                        <span>99941 23751</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow flex items-center py-16 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-96 h-96 bg-gold-400/10 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 w-96 h-96 bg-navy-900/5 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-5xl mx-auto w-full relative z-10">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-xs font-bold uppercase tracking-wider mb-4">
+                    Class 12 Board Excellence
+                </span>
+                <h1 class="font-heading text-3xl sm:text-4xl lg:text-5xl font-extrabold text-navy-900 tracking-tight mb-4">
+                    Choose Your Board
+                </h1>
+                <p class="text-slate-600 text-base sm:text-lg">
+                    Select your curriculum to view the complete Class 12 syllabus, exam pattern, toppers list, mock tests, and inquiry form.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- CBSE Card -->
+                <a href="class12-cbse.html" class="group bg-white rounded-3xl p-8 border-2 border-slate-200 hover:border-gold-500 shadow-sm hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 flex flex-col">
+                    <div class="flex items-center justify-between mb-6">
+                        <div class="w-14 h-14 rounded-2xl bg-navy-900 text-gold-400 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-book-open-reader"></i>
+                        </div>
+                        <span class="px-3 py-1 rounded-full bg-blue-50 text-navy-900 text-xs font-bold">NCERT Curriculum</span>
+                    </div>
+                    <h2 class="font-heading text-2xl font-extrabold text-navy-900 mb-2">CBSE Board</h2>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-6 flex-grow">
+                        Central Board of Secondary Education — focused preparation for Mathematics (80 Theory + 20 IA) and Physics, Chemistry &amp; Biology (70 Theory + 30 Practical each).
+                    </p>
+                    <ul class="space-y-2.5 text-sm text-slate-700 font-medium mb-8">
+                        <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-gold-600"></i> Maths, Physics, Chemistry &amp; Biology</li>
+                        <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-gold-600"></i> Case-study &amp; assertion-reasoning drills</li>
+                        <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-gold-600"></i> Class 12 CBSE Toppers &amp; Mock Tests</li>
+                    </ul>
+                    <div class="w-full py-3.5 px-6 rounded-xl bg-navy-900 group-hover:bg-gold-500 text-white group-hover:text-navy-950 font-bold text-sm text-center flex items-center justify-center gap-2 transition-colors">
+                        <span>Explore CBSE Class 12</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </div>
+                </a>
+
+                <!-- Tamil Nadu State Board Card -->
+                <a href="class12-stateboard.html" class="group bg-white rounded-3xl p-8 border-2 border-slate-200 hover:border-gold-500 shadow-sm hover:shadow-2xl hover:-translate-y-1 transition-all duration-300 flex flex-col">
+                    <div class="flex items-center justify-between mb-6">
+                        <div class="w-14 h-14 rounded-2xl bg-navy-900 text-gold-400 flex items-center justify-center text-2xl group-hover:scale-110 transition-transform">
+                            <i class="fa-solid fa-award"></i>
+                        </div>
+                        <span class="px-3 py-1 rounded-full bg-amber-50 text-amber-800 text-xs font-bold">Samacheer Kalvi (HSC)</span>
+                    </div>
+                    <h2 class="font-heading text-2xl font-extrabold text-navy-900 mb-2">Tamil Nadu State Board</h2>
+                    <p class="text-slate-600 text-sm leading-relaxed mb-6 flex-grow">
+                        TN Plus Two (HSC) — complete Samacheer Kalvi coaching for Mathematics (12 Units), Physics, Chemistry &amp; Biology with structured model exams.
+                    </p>
+                    <ul class="space-y-2.5 text-sm text-slate-700 font-medium mb-8">
+                        <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-gold-600"></i> 12 Units in Maths &amp; 11 Units in Physics</li>
+                        <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-gold-600"></i> Organic, Inorganic &amp; Physical Chemistry</li>
+                        <li class="flex items-center gap-2.5"><i class="fa-solid fa-check text-gold-600"></i> TN HSC Toppers &amp; Mock Tests</li>
+                    </ul>
+                    <div class="w-full py-3.5 px-6 rounded-xl bg-navy-900 group-hover:bg-gold-500 text-white group-hover:text-navy-950 font-bold text-sm text-center flex items-center justify-center gap-2 transition-colors">
+                        <span>Explore TN State Board Class 12</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="bg-navy-950 text-slate-400 py-8 text-center text-xs">
+        <p>&copy; 2026–2027 Alpha Minds Academy, Kalapatti, Coimbatore. Call <a href="tel:9994123751" class="text-gold-400 font-semibold">9994123751</a></p>
+    </footer>
+</body>
+</html>
