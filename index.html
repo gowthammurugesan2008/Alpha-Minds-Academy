@@ -492,7 +492,7 @@
                 <div class="lg:col-span-7">
                     <div class="bg-white text-slate-800 rounded-3xl p-6 sm:p-10 shadow-2xl">
                         <!-- Form State -->
-                        <form id="inquiry-form" class="space-y-5">
+                        <form id="inquiry-form" action="https://formspree.io/f/mljnzzdk" method="POST" class="space-y-5">
                             <h3 class="font-heading text-2xl font-bold text-navy-900 mb-2">Student Admission Inquiry</h3>
                             <p class="text-sm text-slate-500 mb-6">Please enter your details below to reserve your seat or schedule a visit.</p>
 
@@ -707,15 +707,29 @@
         const confirmationSummary = document.getElementById('confirmation-summary');
         const resetFormBtn = document.getElementById('reset-form-btn');
 
-        inquiryForm.addEventListener('submit', function(e) {
-            e.preventDefault();
+        inquiryForm.addEventListener('submit', async function(e) {
+    e.preventDefault();
 
-            const studentName = document.getElementById('studentName').value.trim();
-            const phoneNumber = document.getElementById('phoneNumber').value.trim();
-            const grade = document.getElementById('grade').value;
-            const batchTiming = document.getElementById('batchTiming').value;
+    const submitBtn = inquiryForm.querySelector('button[type="submit"]');
+    const originalBtnHTML = submitBtn.innerHTML;
+    submitBtn.disabled = true;
+    submitBtn.innerHTML = '<span>Sending...</span> <i class="fa-solid fa-spinner fa-spin"></i>';
 
-            // Update confirmation feedback
+    const studentName = document.getElementById('studentName').value.trim();
+    const phoneNumber = document.getElementById('phoneNumber').value.trim();
+    const grade = document.getElementById('grade').value;
+    const batchTiming = document.getElementById('batchTiming').value;
+
+    try {
+        const response = await fetch(inquiryForm.action, {
+            method: 'POST',
+            body: new FormData(inquiryForm),
+            headers: {
+                'Accept': 'application/json'
+            }
+        });
+
+        if (response.ok) {
             confirmationText.innerHTML = `Thank you, <strong>${studentName}</strong>! Your admission inquiry for the 2027 batch has been received. Our coordinator will call you on <strong>${phoneNumber}</strong> shortly.`;
             
             confirmationSummary.innerHTML = `
@@ -725,10 +739,18 @@
                 <div class="flex justify-between"><span class="text-slate-500">Contact:</span><span class="font-semibold text-navy-900">${phoneNumber}</span></div>
             `;
 
-            // Swap view
             inquiryForm.classList.add('hidden');
             confirmationBox.classList.remove('hidden');
-        });
+        } else {
+            alert('Oops! There was a problem submitting your inquiry. Please try again or call 9994123751.');
+        }
+    } catch (error) {
+        alert('Network error. Please check your connection and try again, or call 9994123751.');
+    } finally {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = originalBtnHTML;
+    }
+}););
 
         resetFormBtn.addEventListener('click', () => {
             inquiryForm.reset();
