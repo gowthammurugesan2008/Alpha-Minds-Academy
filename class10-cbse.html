@@ -85,6 +85,10 @@
                 <nav class="hidden md:flex items-center gap-8">
                 <a href="class10-boards.html" class="text-sm font-semibold text-slate-600 hover:text-navy-900 transition-colors">&larr; Change Board</a>
                 <a href="#syllabus" class="text-sm font-semibold text-slate-600 hover:text-navy-900 transition-colors">10th Syllabus</a>
+                <button type="button" onclick="openTestModal()" class="inline-flex items-center gap-1.5 text-sm font-bold text-gold-600 hover:text-navy-900 transition-colors">
+                    <i class="fa-solid fa-pen-to-square"></i>
+                    <span>Take Test</span>
+                </button>
                 <a href="#toppers" class="text-sm font-semibold text-slate-600 hover:text-navy-900 transition-colors">Our Toppers</a>
                 </nav>
 
@@ -535,5 +539,93 @@
             }
         });
     </script>
+    <!-- Take Test Modal Dialog -->
+<div id="test-modal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-navy-950/70 backdrop-blur-sm p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-slate-200 relative animate-fade-in">
+        <!-- Close Button -->
+        <button type="button" onclick="closeTestModal()" aria-label="Close dialog" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-600 flex items-center justify-center transition-colors">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+
+        <div class="mb-6">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-xs font-bold uppercase tracking-wider mb-3">
+                <i class="fa-solid fa-pen-to-square"></i> Class 10 Practice
+            </span>
+            <h3 class="font-heading text-2xl font-extrabold text-navy-900">Choose a Subject Test</h3>
+            <p class="text-sm text-slate-500 mt-1">Select a subject below to start your mock test.</p>
+        </div>
+
+        <div class="space-y-3">
+            <!-- Mathematics Option -->
+            <a href="#test-maths" onclick="selectTest('Mathematics')" class="group flex items-center justify-between p-4 rounded-2xl border-2 border-slate-200 hover:border-gold-500 hover:bg-amber-50/40 transition-all">
+                <div class="flex items-center gap-4">
+                    <div class="w-11 h-11 rounded-xl bg-navy-900 text-gold-400 flex items-center justify-center text-lg">
+                        <i class="fa-solid fa-calculator"></i>
+                    </div>
+                    <div>
+                        <div class="font-heading font-bold text-navy-900">Mathematics</div>
+                        <div class="text-xs text-slate-500">Chapter-wise &amp; full syllabus mock test</div>
+                    </div>
+                </div>
+                <i class="fa-solid fa-arrow-right text-slate-400 group-hover:text-gold-600 transition-colors"></i>
+            </a>
+
+            <!-- Science Option -->
+            <a href="#test-science" onclick="selectTest('Science')" class="group flex items-center justify-between p-4 rounded-2xl border-2 border-slate-200 hover:border-gold-500 hover:bg-amber-50/40 transition-all">
+                <div class="flex items-center gap-4">
+                    <div class="w-11 h-11 rounded-xl bg-navy-900 text-gold-400 flex items-center justify-center text-lg">
+                        <i class="fa-solid fa-flask"></i>
+                    </div>
+                    <div>
+                        <div class="font-heading font-bold text-navy-900">Science</div>
+                        <div class="text-xs text-slate-500">Physics, Chemistry &amp; Biology</div>
+                    </div>
+                </div>
+                <i class="fa-solid fa-arrow-right text-slate-400 group-hover:text-gold-600 transition-colors"></i>
+            </a>
+
+            <!-- Social Science Option -->
+            <a href="#test-social" onclick="selectTest('Social Science')" class="group flex items-center justify-between p-4 rounded-2xl border-2 border-slate-200 hover:border-gold-500 hover:bg-amber-50/40 transition-all">
+                <div class="flex items-center gap-4">
+                    <div class="w-11 h-11 rounded-xl bg-navy-900 text-gold-400 flex items-center justify-center text-lg">
+                        <i class="fa-solid fa-earth-asia"></i>
+                    </div>
+                    <div>
+                        <div class="font-heading font-bold text-navy-900">Social Science</div>
+                        <div class="text-xs text-slate-500">History, Geography, Civics &amp; Economics</div>
+                    </div>
+                </div>
+                <i class="fa-solid fa-arrow-right text-slate-400 group-hover:text-gold-600 transition-colors"></i>
+            </a>
+        </div>
+    </div>
+</div>
+
+<script>
+    const testModal = document.getElementById('test-modal');
+
+    function openTestModal() {
+        testModal.classList.remove('hidden');
+        testModal.classList.add('flex');
+    }
+
+    function closeTestModal() {
+        testModal.classList.add('hidden');
+        testModal.classList.remove('flex');
+    }
+
+    // Close modal when clicking outside the card
+    testModal.addEventListener('click', (e) => {
+        if (e.target === testModal) {
+            closeTestModal();
+        }
+    });
+
+    // Temporary handler until you link your real quiz pages/Google Forms
+    function selectTest(subject) {
+        closeTestModal();
+        alert(`The ${subject} online test will be available soon. For mock test sheets right now, call 9994123751.`);
+    }
+</script>
 </body>
 </html>
